@@ -1,0 +1,298 @@
+{
+ "config": {
+  "logoId": "",
+  "tagline": "Guía gastronómica argentina en Madrid.",
+  "eventInfo": "Evento Sabor Argentino · Sábado 20 de marzo de 2027 · Madrid",
+  "footer": "© 2027 Sabor Argentino Madrid. Guía de restaurantes argentinos en Madrid.",
+  "notice": "Datos de ejemplo: los restaurantes, direcciones y distinciones son ficticios."
+ },
+ "restaurants": [
+  {
+   "id": "r01",
+   "name": "El Ombú",
+   "barrio": "Chamberí",
+   "address": "Calle de Santa Engracia 58",
+   "tipos": [
+    "Parrilla",
+    "Carne",
+    "Argentina"
+   ],
+   "estilos": [
+    "Clásicos infaltables",
+    "Para compartir"
+   ],
+   "distinciones": [
+    "Recomendado del evento"
+   ],
+   "description": "Parrilla de leña con cortes argentinos: vacío, entraña, ojo de bife y matambre a la pizza. Provoleta, chorizo y morcilla de entrada, y chimichurri casero en cada mesa.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 1
+  },
+  {
+   "id": "r02",
+   "name": "Asador Patagonia",
+   "barrio": "Chamartín",
+   "address": "Calle del Príncipe de Vergara 210",
+   "tipos": [
+    "Parrilla",
+    "Carne",
+    "Vinos"
+   ],
+   "estilos": [
+    "Fine dining"
+   ],
+   "distinciones": [
+    "Parrilla de leña"
+   ],
+   "description": "Cocina del sur argentino: cordero al asador, trucha ahumada y cortes madurados en cámara propia. Carta de vinos de Mendoza y Neuquén.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 2
+  },
+  {
+   "id": "r03",
+   "name": "Bodegón Gardel",
+   "barrio": "La Latina",
+   "address": "Calle de la Cava Baja 14",
+   "tipos": [
+    "Bodegón",
+    "Porteña",
+    "Popular"
+   ],
+   "estilos": [
+    "Histórico",
+    "Música en vivo"
+   ],
+   "distinciones": [
+    "Clásico porteño"
+   ],
+   "description": "Un bodegón porteño de los de antes: milanesa napolitana para compartir, sorrentinos caseros, tortilla de papas y flan mixto.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 3
+  },
+  {
+   "id": "r04",
+   "name": "La Empanadera",
+   "barrio": "Lavapiés",
+   "address": "Calle de Argumosa 22",
+   "tipos": [
+    "Empanadas",
+    "Popular"
+   ],
+   "estilos": [
+    "Take away"
+   ],
+   "distinciones": [],
+   "description": "Más de quince sabores al horno de barro: carne cortada a cuchillo, humita, jamón y queso, caprese y tucumanas.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 4
+  },
+  {
+   "id": "r05",
+   "name": "Pizzería Corrientes",
+   "barrio": "Malasaña",
+   "address": "Calle del Espíritu Santo 31",
+   "tipos": [
+    "Pizza",
+    "Porteña"
+   ],
+   "estilos": [
+    "Clásicos infaltables"
+   ],
+   "distinciones": [
+    "Clásico porteño"
+   ],
+   "description": "Muzzarella de molde, fugazzeta rellena y fainá, como en la avenida Corrientes. Masa de fermentación lenta y horno de piso.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 5
+  },
+  {
+   "id": "r06",
+   "name": "Café Rioplatense",
+   "barrio": "Chueca",
+   "address": "Calle de Hortaleza 66",
+   "tipos": [
+    "Café",
+    "Panadería y Pastelería"
+   ],
+   "estilos": [
+    "Desayunos y meriendas"
+   ],
+   "distinciones": [],
+   "description": "Medialunas de manteca y de grasa, tostados de jamón y queso, submarino y facturas con dulce de leche.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 6
+  },
+  {
+   "id": "r07",
+   "name": "Helados Pampa",
+   "barrio": "Salamanca",
+   "address": "Calle de Goya 47",
+   "tipos": [
+    "Heladería"
+   ],
+   "estilos": [
+    "Take away"
+   ],
+   "distinciones": [
+    "Nuevo en Madrid"
+   ],
+   "description": "Helado artesanal al estilo argentino, servido con espátula: dulce de leche granizado, sambayón y chocolate amargo.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 7
+  },
+  {
+   "id": "r08",
+   "name": "La Porteña",
+   "barrio": "Retiro",
+   "address": "Calle de Ibiza 9",
+   "tipos": [
+    "Panadería y Pastelería"
+   ],
+   "estilos": [
+    "Desayunos y meriendas"
+   ],
+   "distinciones": [],
+   "description": "Alfajores de maicena y bañados, pastafrola de membrillo y chocotorta por porción.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 8
+  },
+  {
+   "id": "r09",
+   "name": "Malbec y Brasa",
+   "barrio": "Salamanca",
+   "address": "Calle de Velázquez 102",
+   "tipos": [
+    "Vinos",
+    "Contemporánea",
+    "Argentina"
+   ],
+   "estilos": [
+    "Fine dining",
+    "Menú de pasos"
+   ],
+   "distinciones": [
+    "Recomendado del evento"
+   ],
+   "description": "Cocina argentina contemporánea con menú de pasos y maridaje de bodegas boutique de Mendoza, Salta y la Patagonia.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 9
+  },
+  {
+   "id": "r10",
+   "name": "Choripán del Sur",
+   "barrio": "Arganzuela",
+   "address": "Paseo de la Chopera 5",
+   "tipos": [
+    "Carne",
+    "Sandwiches",
+    "Popular"
+   ],
+   "estilos": [
+    "Aire libre",
+    "Take away"
+   ],
+   "distinciones": [],
+   "description": "Choripán, bondiola y vacío al pan con chimichurri y salsa criolla, para comer en la terraza o llevar.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 10
+  },
+  {
+   "id": "r11",
+   "name": "Mate & Medialunas",
+   "barrio": "Malasaña",
+   "address": "Calle de San Andrés 18",
+   "tipos": [
+    "Café"
+   ],
+   "estilos": [
+    "Young Chefs"
+   ],
+   "distinciones": [
+    "Nuevo en Madrid"
+   ],
+   "description": "Café de especialidad, mate para compartir y medialunas recién horneadas en un local pequeño de barrio.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 11
+  },
+  {
+   "id": "r12",
+   "name": "Don Asado",
+   "barrio": "Tetuán",
+   "address": "Calle de Bravo Murillo 300",
+   "tipos": [
+    "Parrilla",
+    "Bodegón"
+   ],
+   "estilos": [
+    "Familiar",
+    "Para compartir"
+   ],
+   "distinciones": [
+    "Parrilla de leña"
+   ],
+   "description": "Parrillada completa para compartir en familia, con achuras, provoleta y postres caseros.",
+   "instagram": "",
+   "web": "",
+   "phone": "",
+   "maps": "",
+   "photoId": "",
+   "visible": true,
+   "order": 12
+  }
+ ]
+}
