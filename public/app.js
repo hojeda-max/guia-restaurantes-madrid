@@ -42,27 +42,49 @@ const brand=()=>`<span class="brand"><img src="${cfg.logoId?blob(cfg.logoId):'/l
 /* ---------- buscador ---------- */
 function matches(r,skip){
   for(const [k] of FILTERS){if(k===skip||!sel[k].size)continue;if(!vals(r,k).some(v=>sel[k].has(v)))return false}
-  const t=q.trim().toLowerCase();return !t||String(r.name).toLowerCase().includes(t);
+  const normalize=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const t=normalize(q.trim());return !t||normalize([r.name,r.barrio,...arr(r.tipos)].join(' ')).includes(t);
+}
+function campaignTitle(){
+  const text=String(cfg.tagline||'').trim();
+  const parts=text.match(/^(.*?)\s*·\s*(\d.+)$/);
+  const title=parts?parts[1]:text;
+  const lines=title.match(/^(Semana Foodie)\s+(.+)$/i);
+  return {html:lines?`<span>${esc(lines[1])}</span><span>${esc(lines[2])}</span>`:esc(title),date:parts?parts[2]:''};
+}
+function benefitText(r){
+  const description=String(r.description||'').trim();
+  const match=description.match(/^Beneficio durante la Semana Foodie:\s*(.+?)(?:\n|$)/i);
+  return match?match[1]:'';
 }
 function search(){
-  return `<div class="wrap"><header class="top"><a href="#">${brand()}</a><h1>${esc(cfg.tagline)}</h1>${cfg.eventInfo?`<div class="event">${esc(cfg.eventInfo)}</div>`:''}</header>
-  <div class="bar"><span class="count" id="count"></span><button class="obtn" id="share">${ic('share')}<span>Compartir</span></button></div>
+  const title=campaignTitle();
+  const notice=String(cfg.notice||'');
+  const updating=/^Listado en actualización\.\s*/i.test(notice);
+  const noticeText=notice.replace(/^Listado en actualización\.\s*/i,'');
+  const types=[...new Set(visible().flatMap(r=>arr(r.tipos)))];
+  return `<header class="top foodie-hero"><div class="hero-content wrap"><a class="hero-logo" href="#" aria-label="Inicio">${brand()}</a><h1>${title.html}</h1>${title.date?`<div class="date-pill">${esc(title.date)}</div>`:''}${cfg.eventInfo?`<p class="event">${esc(cfg.eventInfo)}</p>`:''}</div></header>
+  <main class="wrap foodie-main">${noticeText?`<p class="foodie-notice">${esc(noticeText)}</p>`:''}
+  <div class="bar"><div><h2>Explora los establecimientos</h2><div class="results-info"><span class="count" id="count"></span>${updating?' · Listado en actualización':''}</div></div><button class="obtn" id="share">${ic('share')}<span>Compartir</span></button></div>
+  <div class="sbox foodie-search">${ic('srch')}<input id="q" type="search" placeholder="Nombre, barrio o tipo de comida" value="${esc(q)}" aria-label="Buscar por nombre, barrio o tipo de comida"></div>
+  ${types.length?`<div class="category-tabs" aria-label="Tipo de comida"><button class="category-chip ${sel.tipos.size?'':'active'}" data-category="" aria-pressed="${!sel.tipos.size}">Todos</button>${types.map(type=>`<button class="category-chip ${sel.tipos.has(type)?'active':''}" data-category="${esc(type)}" aria-pressed="${sel.tipos.has(type)}">${esc(type)}</button>`).join('')}</div>`:''}
   <div class="filters">${FILTERS.map(([k,l,i,all])=>`<div class="fl"><span>${ic(i)} ${l}</span><button class="dd ${sel[k].size?'on':''}" data-f="${k}" aria-haspopup="dialog"><span>${sel[k].size?esc([...sel[k]].join(', ')):all}</span>${ic('chev')}</button></div>`).join('')}
-   <div class="fl sw"><span>Buscar por nombre</span><div class="sbox">${ic('srch')}<input id="q" type="search" placeholder="Escribí un nombre…" value="${esc(q)}" aria-label="Buscar por nombre"></div></div>
    <button class="clr" id="clr" aria-label="Limpiar filtros" title="Limpiar filtros">${ic('trash')}</button></div>
-  <div class="grid" id="grid"></div>
-  ${cfg.notice?`<p class="note">${esc(cfg.notice)}</p>`:''}</div>
+  <div class="grid" id="grid"></div></main>
   <footer>${esc(cfg.footer)}<a class="admlink" href="#admin">Administrar</a></footer>`;
 }
 function cardHtml(r){
-  const e=arr(r.estilos),d=arr(r.distinciones);
-  return `<article class="card"><a class="ph" href="#${rid(r.id)}" aria-label="${esc(r.name)}">${pic(r)}</a><div class="cb"><span class="zone">${ic('bld')}${esc(r.barrio)}</span><h3><a href="#${rid(r.id)}">${esc(r.name)}</a></h3>
-  ${arr(r.tipos).length?`<div class="tipos">${esc(arr(r.tipos).join(', '))}</div>`:''}${e.length?`<div class="est">${ic('fork')} Estilo: <b>${esc(e.join(', '))}</b></div>`:''}
-  ${d.length?`<div class="badges">${d.map(x=>`<span class="bd">${esc(x)}</span>`).join('')}</div>`:''}</div></article>`;
+  const e=arr(r.estilos),d=arr(r.distinciones),benefit=benefitText(r);
+  return `<article class="card foodie-card">${r.photoId?`<a class="ph" href="#${rid(r.id)}" aria-label="${esc(r.name)}">${pic(r)}</a>`:''}<div class="cb">
+  ${arr(r.tipos).length?`<div class="tipos">${esc(arr(r.tipos).join(', '))}</div>`:''}<h3><a href="#${rid(r.id)}">${esc(r.name)}</a></h3><span class="zone">${ic('pin')}${esc(r.barrio)}</span>
+  ${e.length?`<div class="est">${ic('fork')} Estilo: <b>${esc(e.join(', '))}</b></div>`:''}
+  ${d.length?`<div class="badges">${d.map(x=>`<span class="bd">${esc(x)}</span>`).join('')}</div>`:''}
+  ${benefit?`<div class="benefit"><small>Beneficio confirmado</small><strong>${esc(benefit)}</strong></div>`:/^Beneficio pendiente de confirmar/i.test(String(r.description||''))?`<p class="benefit-pending">Beneficio pendiente de confirmar</p>`:''}
+  <a class="view-detail" href="#${rid(r.id)}">Ver ficha <span aria-hidden="true">→</span></a></div></article>`;
 }
 function paintGrid(){
   const list=visible().filter(r=>matches(r));
-  $('#count').textContent=list.length+(list.length===1?' encontrado':' encontrados');
+  $('#count').textContent=list.length+(list.length===visible().length?(list.length===1?' participante':' participantes'):(list.length===1?' encontrado':' encontrados'));
   $('#grid').innerHTML=list.length?list.map(cardHtml).join(''):`<div class="empty">${rests.length?'No hay restaurantes con esos filtros.':'Pronto vas a encontrar acá los restaurantes participantes.'}</div>`;
 }
 function offcanvas(){
@@ -78,20 +100,21 @@ function offcanvas(){
 
 /* ---------- ficha ---------- */
 function detail(r){
-  const t=arr(r.tipos),e=arr(r.estilos),d=arr(r.distinciones),others=visible().filter(x=>x.barrio===r.barrio&&x.id!==r.id).slice(0,4);
+  const t=arr(r.tipos),e=arr(r.estilos),d=arr(r.distinciones),benefit=benefitText(r),others=visible().filter(x=>x.barrio===r.barrio&&x.id!==r.id).slice(0,4);
   const ig=igUrl(r.instagram),web=href(r.web),mp=mapsUrl(r),B=String(r.barrio||'').toUpperCase();
   const info=[ig&&`<div class="irow"><i>${ic('ig')}</i><div><small>Instagram oficial</small><a href="${esc(ig)}" target="_blank" rel="noopener">@${esc(igH(r.instagram))}</a></div></div>`,web&&`<div class="irow"><i>${ic('web')}</i><div><small>Sitio web</small><a href="${esc(web)}" target="_blank" rel="noopener">${esc(web.replace(/^https:\/\/(www\.)?/i,'').replace(/\/$/,''))}</a></div></div>`,r.phone&&`<div class="irow"><i>${ic('tel')}</i><div><small>Teléfono</small><strong>${esc(r.phone)}</strong></div></div>`,r.address&&`<div class="irow"><i>${ic('pin')}</i><div><small>Dirección</small><strong>${esc(r.address)}</strong></div></div>`].filter(Boolean).join('');
   return `<div class="hbar"><div class="wrap"><a href="#">${brand()}</a><a class="obtn" href="#">VOLVER</a></div></div>
   <div class="wrap"><nav class="crumb"><a href="#">Inicio</a><span>/</span><a href="#" data-bar="${esc(r.barrio)}">${esc(B)}</a><span>/</span><b>${esc(r.name)}</b></nav>
-  <div class="big">${r.photoId?`<div class="blur"><img src="${blob(r.photoId)}" alt=""></div><img src="${blob(r.photoId)}" alt="${esc(r.name)}">`:art(r.tipos,r.name)}</div>
+  ${r.photoId?`<div class="big"><div class="blur"><img src="${blob(r.photoId)}" alt=""></div><img src="${blob(r.photoId)}" alt="${esc(r.name)}"></div>`: ''}
   <div class="cols"><section class="box"><h2>${esc(r.name)}</h2><ul class="facts">
    ${r.address?`<li>${ic('pin')}<span><b>Dirección:</b> ${esc(r.address)}</span></li>`:''}${r.barrio?`<li>${ic('bld')}<span><b>Barrio:</b> ${esc(B)}</span></li>`:''}
    ${t.length?`<li>${ic('bowl')}<span><b>Tipo de cocina:</b> ${esc(t.join(', '))}</span></li>`:''}${d.length?`<li>${ic('tro')}<span><b>Distinciones:</b>${d.map(x=>`<span class="bd">${esc(x)}</span>`).join('')}</span></li>`:''}
    ${e.length?`<li>${ic('fork')}<span><b>Estilo:</b> ${esc(e.join(', '))}</span></li>`:''}</ul>
-   ${r.description?`<div class="desc">${String(r.description).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}
+   ${benefit?`<div class="benefit detail-benefit"><small>Beneficio confirmado</small><strong>${esc(benefit)}</strong></div>`: ''}
+   ${r.description&&(!benefit||String(r.description).includes('\n'))?`<div class="desc">${String(r.description).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}
    ${mp?`<div class="lbl">Ubicación en el mapa</div><a class="mapbtn" href="${esc(mp)}" target="_blank" rel="noopener">${ic('map')} Ver en Google Maps</a>`:''}</section>
   <aside class="box info"><h4>${ic('store')} Información del local</h4>${info||'<p class="hint">Sin datos de contacto cargados.</p>'}</aside></div>
-  ${others.length?`<section class="others"><h3>${ic('store')} Otros restaurantes en ${esc(B)}</h3><div class="mini">${others.map(o=>`<a class="card" href="#${rid(o.id)}"><span class="ph">${pic(o)}</span><div class="cb">${arr(o.tipos).length?`<span><span class="bd b">${esc(arr(o.tipos).join(', '))}</span></span>`:''}<b>${esc(o.name)}</b><span class="ad">${esc(o.address)}</span></div></a>`).join('')}</div></section>`:''}
+  ${others.length?`<section class="others"><h3>${ic('store')} Otros restaurantes en ${esc(B)}</h3><div class="mini">${others.map(o=>`<a class="card" href="#${rid(o.id)}">${o.photoId?`<span class="ph">${pic(o)}</span>`:''}<div class="cb">${arr(o.tipos).length?`<span><span class="bd b">${esc(arr(o.tipos).join(', '))}</span></span>`:''}<b>${esc(o.name)}</b><span class="ad">${esc(o.address)}</span></div></a>`).join('')}</div></section>`:''}
   </div><footer>${esc(cfg.footer)}</footer>`;
 }
 
@@ -181,6 +204,7 @@ addEventListener('hashchange',()=>{const [m,r]=route();if(m+(r?r.id:'')!==mode){
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a,[data-close]');if(!t)return;
   if(t.dataset.close){openF=null;offcanvas();return}
+  if(t.dataset.category!==undefined){sel.tipos.clear();if(t.dataset.category)sel.tipos.add(t.dataset.category);render(1);return}
   if(t.dataset.f){openF=t.dataset.f;offcanvas();return}
   if(t.dataset.bar!==undefined){FILTERS.forEach(([k])=>sel[k].clear());q='';if(t.dataset.bar)sel.barrio.add(t.dataset.bar);return}
   if(t.id==='fclr'){sel[openF].clear();render(1);offcanvas();return}
