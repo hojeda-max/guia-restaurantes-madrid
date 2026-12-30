@@ -3,12 +3,12 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const INIT=JSON.parse($('#init').textContent);
 const IC={pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',bld:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M11 21v-3h2v3"/>',bowl:'<path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',tro:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>',fork:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 8h3"/>',ig:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',srch:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>',chev:'<path d="M6 9l6 6 6-6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',store:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const FILTERS=[['barrio','Barrio / Zona','bld','Todos'],['tipos','Tipo de comida','bowl','Todos'],['distinciones','Distinciones','tro','Todas'],['estilos','Estilo de Resto','fork','Todos']];
+const FILTERS=[['barrio','Barrio / Zona','bld','Todos'],['tipos','Tipo de comida','bowl','Todos']];
 const CFG_F=[['tagline','Frase bajo el logo'],['notice','Aviso bajo la grilla (dejalo vacío para que no aparezca)'],['eventInfo','Línea del evento (opcional)'],['footer','Texto del pie']];
 const R_F=[['name','Nombre'],['barrio','Barrio'],['address','Dirección'],['tipos','Tipo de comida (separado por comas)','list'],['estilos','Estilo de resto (separado por comas)','list'],['distinciones','Distinciones (separado por comas)','list'],['instagram','Instagram (@usuario)'],['web','Web (https://…)'],['phone','Teléfono'],['maps','Enlace de Google Maps (opcional)'],['description','Descripción','ta']];
 let cfg={...INIT.config},rests=INIT.restaurants.map(r=>({...r}));
 let isAdmin=!!INIT.admin,mode='';
-let sel={barrio:new Set(),tipos:new Set(),distinciones:new Set(),estilos:new Set()},q='',openF=null;
+let sel={barrio:new Set(),tipos:new Set()},q='',openF=null;
 let impText='',impRows=[];
 let tab='rest',editing=null,draft=null,delAsk=null,status='',statusErr=false,busy=false,cfgDirty=false;
 
@@ -74,11 +74,9 @@ function search(){
   <footer>${esc(cfg.footer)}<a class="admlink" href="#admin">Administrar</a></footer>`;
 }
 function cardHtml(r){
-  const e=arr(r.estilos),d=arr(r.distinciones),benefit=benefitText(r);
+  const benefit=benefitText(r);
   return `<article class="card foodie-card">${r.photoId?`<a class="ph" href="#${rid(r.id)}" aria-label="${esc(r.name)}">${pic(r)}</a>`:''}<div class="cb">
   ${arr(r.tipos).length?`<div class="tipos">${esc(arr(r.tipos).join(', '))}</div>`:''}<h3><a href="#${rid(r.id)}">${esc(r.name)}</a></h3><span class="zone">${ic('pin')}${esc(r.barrio)}</span>
-  ${e.length?`<div class="est">${ic('fork')} Estilo: <b>${esc(e.join(', '))}</b></div>`:''}
-  ${d.length?`<div class="badges">${d.map(x=>`<span class="bd">${esc(x)}</span>`).join('')}</div>`:''}
   ${benefit?`<div class="benefit"><small>Beneficio confirmado</small><strong>${esc(benefit)}</strong></div>`:/^Beneficio pendiente de confirmar/i.test(String(r.description||''))?`<p class="benefit-pending">Beneficio pendiente de confirmar</p>`:''}
   <a class="view-detail" href="#${rid(r.id)}">Ver ficha <span aria-hidden="true">→</span></a></div></article>`;
 }
@@ -100,7 +98,7 @@ function offcanvas(){
 
 /* ---------- ficha ---------- */
 function detail(r){
-  const t=arr(r.tipos),e=arr(r.estilos),d=arr(r.distinciones),benefit=benefitText(r),others=visible().filter(x=>x.barrio===r.barrio&&x.id!==r.id).slice(0,4);
+  const t=arr(r.tipos),benefit=benefitText(r),others=visible().filter(x=>x.barrio===r.barrio&&x.id!==r.id).slice(0,4);
   const ig=igUrl(r.instagram),web=href(r.web),mp=mapsUrl(r),B=String(r.barrio||'').toUpperCase();
   const info=[ig&&`<div class="irow"><i>${ic('ig')}</i><div><small>Instagram oficial</small><a href="${esc(ig)}" target="_blank" rel="noopener">@${esc(igH(r.instagram))}</a></div></div>`,web&&`<div class="irow"><i>${ic('web')}</i><div><small>Sitio web</small><a href="${esc(web)}" target="_blank" rel="noopener">${esc(web.replace(/^https:\/\/(www\.)?/i,'').replace(/\/$/,''))}</a></div></div>`,r.phone&&`<div class="irow"><i>${ic('tel')}</i><div><small>Teléfono</small><strong>${esc(r.phone)}</strong></div></div>`,r.address&&`<div class="irow"><i>${ic('pin')}</i><div><small>Dirección</small><strong>${esc(r.address)}</strong></div></div>`].filter(Boolean).join('');
   return `<div class="hbar"><div class="wrap"><a href="#">${brand()}</a><a class="obtn" href="#">VOLVER</a></div></div>
@@ -108,8 +106,7 @@ function detail(r){
   ${r.photoId?`<div class="big"><div class="blur"><img src="${blob(r.photoId)}" alt=""></div><img src="${blob(r.photoId)}" alt="${esc(r.name)}"></div>`: ''}
   <div class="cols"><section class="box"><h2>${esc(r.name)}</h2><ul class="facts">
    ${r.address?`<li>${ic('pin')}<span><b>Dirección:</b> ${esc(r.address)}</span></li>`:''}${r.barrio?`<li>${ic('bld')}<span><b>Barrio:</b> ${esc(B)}</span></li>`:''}
-   ${t.length?`<li>${ic('bowl')}<span><b>Tipo de cocina:</b> ${esc(t.join(', '))}</span></li>`:''}${d.length?`<li>${ic('tro')}<span><b>Distinciones:</b>${d.map(x=>`<span class="bd">${esc(x)}</span>`).join('')}</span></li>`:''}
-   ${e.length?`<li>${ic('fork')}<span><b>Estilo:</b> ${esc(e.join(', '))}</span></li>`:''}</ul>
+   ${t.length?`<li>${ic('bowl')}<span><b>Tipo de cocina:</b> ${esc(t.join(', '))}</span></li>`:''}</ul>
    ${benefit?`<div class="benefit detail-benefit"><small>Beneficio confirmado</small><strong>${esc(benefit)}</strong></div>`: ''}
    ${r.description&&(!benefit||String(r.description).includes('\n'))?`<div class="desc">${String(r.description).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}
    ${mp?`<div class="lbl">Ubicación en el mapa</div><a class="mapbtn" href="${esc(mp)}" target="_blank" rel="noopener">${ic('map')} Ver en Google Maps</a>`:''}</section>
