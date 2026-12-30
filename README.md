@@ -18,11 +18,19 @@ Los colores principales están al principio de `public/styles.css`, en `:root` (
 
 Los restaurantes, las fotos y los textos (frase de portada, línea del evento, pie) **no están en el código**: se cargan desde el panel y viven en la base de datos de Railway. Cambiar el diseño no los borra.
 
+## Regla: todo cambio por Pull Request
+
+La rama `main` está protegida: nadie (ni personas ni asistentes de IA) puede subir cambios directo a `main`.
+
+1. Creá una rama nueva para cada cambio, por ejemplo `diseno-portada`.
+2. Hacé los cambios ahí y abrí un Pull Request hacia `main`, con una descripción corta de qué cambia.
+3. Revisión y Merge. Recién al hacer Merge el cambio se publica.
+
+Así queda registrado qué se cambió, quién y cuándo, y se puede volver atrás.
+
 ## Cómo se publica
 
-Cada cambio que llega a la rama `main` se publica solo en Railway en uno o dos minutos. Si algo se rompe, en Railway se puede volver al deploy anterior (Deployments › Rollback).
-
-Recomendación: hacé los cambios en una rama, probalos y después pasalos a `main`.
+Cada Merge a `main` se publica solo en Railway en uno o dos minutos. Si algo se rompe, en Railway se puede volver al deploy anterior (Deployments › Rollback), o revertir el PR en GitHub.
 
 ## Probarlo en tu compu
 
