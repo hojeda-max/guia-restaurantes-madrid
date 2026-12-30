@@ -177,7 +177,7 @@ footer .admlink{color:inherit;opacity:.55;margin-left:14px;font-size:12px;text-d
 }
 .category-chip:hover{border-color:#c12231}
 .category-chip.active{background:#c12231;color:#fff}
-.foodie-main .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;border-radius:14px;background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 16px}
+.foodie-main .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;border-radius:14px;background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 16px}
 .foodie-main .dd{border-color:#e0bcb0;border-radius:999px}
 .foodie-main .dd.on{border-color:var(--p)}
 .foodie-main .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 40px}
